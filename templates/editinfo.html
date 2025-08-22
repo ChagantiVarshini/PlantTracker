@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Plant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='editinfo.css') }}">
+    <link rel="icon" href="https://cdn-icons-png.flaticon.com/256/6426/6426834.png"
+        type="image/x-icon">
+</head>
+<body>
+    <div class="container">
+        <h1>✏️ Edit Plant Info</h1>
+        <form method="POST">
+            <label>Name:</label>
+            <input type="text" name="name" value="{{ plant['name'] }}" required>
+
+            <label>Watering Interval (days):</label>
+            <input type="number" name="watering" value="{{ plant['watering_interval'] }}" required>
+
+            <label>Fertilizing Interval (days):</label>
+            <input type="number" name="fertilizing" value="{{ plant['fertilizing_interval'] }}" required>
+
+            <label>Last Care Date:</label>
+            <input type="date" name="last_care" value="{{ plant['last_care'].strftime('%Y-%m-%d') }}" required>
+
+            <button type="submit">💾 Save Changes</button>
+        </form>
+        <a href="{{ url_for('viewall',username=username) }}">⬅ Back</a>
+    </div>
+</body>
+</html>

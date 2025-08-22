@@ -1,0 +1,124 @@
+/* schedule.css - Lighter Dark Green Theme */
+body {
+  font-family: "Poppins", sans-serif;
+  background-color: #1c3520; /* softer dark green */
+  background-image: radial-gradient(circle at top left, #244a2d, transparent 70%),
+                    radial-gradient(circle at bottom right, #2d5236, transparent 70%);
+  background-attachment: fixed;
+  margin: 0;
+  padding: 0;
+  color: #e8f5e9; /* very light green text */
+}
+
+.navbar {
+  background: linear-gradient(90deg, #2e7d32, #1e5c27); /* rich leafy gradient */
+  color: white;
+  padding: 15px 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 3px solid #174b20;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+}
+
+.logo {
+  font-size: 1.6rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #a5d6a7; /* minty green */
+  font-weight: 500;
+  transition: color 0.3s, transform 0.2s;
+}
+
+.nav-links a:hover {
+  color: #ffffff;
+  transform: scale(1.05);
+}
+
+.container {
+  max-width: 1600px;
+  margin: 30px auto;
+  padding: 20px;
+}
+
+h1 {
+  text-align: center;
+  color: #81c784; /* soft fresh green */
+  margin-bottom: 25px;
+  font-size: 2rem;
+  text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.6);
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 20px;
+  text-decoration: none;
+  color: #66bb6a;
+  font-weight: bold;
+  transition: color 0.3s;
+}
+
+.back-link:hover {
+  color: #43a047;
+  text-decoration: underline;
+}
+
+.schedule-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 25px;
+}
+
+.card {
+  background: #284532; /* lighter forest green for cards */
+  border: 2px solid #388e3c;
+  border-radius: 16px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.card:hover {
+  transform: scale(1.04);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+}
+
+.card-header {
+  background: linear-gradient(90deg, #43a047, #2e7d32);
+  color: white;
+  padding: 14px;
+  font-weight: bold;
+  text-align: center;
+  letter-spacing: 0.5px;
+}
+
+.card-body {
+  padding: 18px;
+  color: #e0f2e9; /* light mint green text */
+  font-size: 0.95rem;
+}
+
+.card-body span {
+  font-weight: bold;
+  color: #a5d6a7; /* accent green */
+}
+
+.empty-message {
+  text-align: center;
+  margin-top: 50px;
+  color: #81c784;
+  font-size: 1.3rem;
+  font-style: italic;
+}

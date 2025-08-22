@@ -1,0 +1,83 @@
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', sans-serif;
+  /* background: #f0f8f5; */
+   background-image: url('https://images.pexels.com/photos/1549194/pexels-photo-1549194.jpeg');
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.register-container {
+  display: flex;
+  height: 100vh;
+  align-items: center;
+  justify-content: center;
+}
+
+.form-card {
+  background: white;
+  padding: 2.5rem 3rem;
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  width: 400px;
+  text-align: center;
+}
+
+.form-card h2 {
+  margin-bottom: 10px;
+  color: #2e7d32;
+}
+
+.form-card p {
+  font-size: 14px;
+  color: #555;
+  margin-bottom: 20px;
+}
+
+.form-group {
+  margin-bottom: 15px;
+  text-align: left;
+}
+
+label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 500;
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.btn-register {
+  width: 100%;
+  padding: 10px;
+  background-color: #4caf50;
+  border: none;
+  color: white;
+  font-weight: bold;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn-register:hover {
+  background-color: #388e3c;
+}
+
+.login-link {
+  margin-top: 10px;
+  font-size: 13px;
+}
+
+.login-link a {
+  color: #2e7d32;
+  text-decoration: none;
+}
+
+.login-link a:hover {
+  text-decoration: underline;
+}

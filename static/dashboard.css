@@ -1,0 +1,99 @@
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: radial-gradient(circle at center, #264d34, #16281d 80%);
+  color: #e6f3e9;
+}
+
+
+/* Navbar */
+.navbar {
+  backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.9);
+  background-repeat: no-repeat;
+  background-size: cover;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #d9e6dc;
+}
+.logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: green; /* Fresh green */
+}
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+}
+.nav-links a {
+  text-decoration: none;
+  color: green;
+  transition: color 0.3s;
+}
+.nav-links a:hover {
+  color: #6bbf73;
+}
+
+/* Welcome Section */
+.welcome {
+  text-align: center;
+  padding: 2rem 1rem;
+}
+.welcome h1 {
+  font-size: 2rem;
+  color: white;
+}
+.welcome p {
+  color: white;
+}
+
+/* Dashboard */
+.dashboard {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+  padding: 2rem;
+}
+.card {
+  background: #ffffff;
+  border: 1px solid #d9e6dc;
+  border-radius: 15px;
+  text-align: center;
+  padding: 1.5rem;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.card img {
+  width: 70px;
+  margin-bottom: 1rem;
+}
+.card h3 {
+  color: #4d8d5a;
+  margin: 0.5rem 0;
+}
+.card p {
+  font-size: 0.9rem;
+  color: #555;
+}
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+/* Button */
+.btn {
+  display: inline-block;
+  margin-top: 0.8rem;
+  background: #6bbf73;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background 0.3s;
+}
+.btn:hover {
+  background: #4d8d5a;
+}

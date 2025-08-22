@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Add Plant</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='addplant.css') }}">
+  <link rel="icon" href="https://cdn-icons-png.flaticon.com/256/6426/6426834.png"
+        type="image/x-icon">
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo"> PlantCare Tracker</div>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="{{ url_for('dashboard', username=username) }}">Home</a></li>
+        <li><a href="{{ url_for('add_plant', username=username) }}">Add Plant</a></li>
+        <li><a href="{{ url_for('viewall', username=username) }}">My Plants</a></li>
+        <li><a href="{{ url_for('accountdelete', username=username) }}">Delete Account</a></li>
+        <li><a href="{{ url_for('logout', username=username) }}">Logout</a></li>
+      </ul>
+    </nav>
+  </header>
+  <div class="split-container">
+    
+    <!-- Left image section -->
+    <div class="image-section">
+      <div class="overlay-text">
+        <h1>Grow Your Garden</h1>
+        <p>Add plants & track their care effortlessly.</p>
+      </div>
+    </div>
+
+    <!-- Right form section -->
+    <div class="form-section">
+      <h2>🌿 Add a New Plant</h2>
+      <form action="{{ url_for('add_plant', username=username) }}" method="POST">
+
+        <label>Plant Name:</label>
+        <input type="text" name="name" placeholder="E.g., Aloe Vera" required>
+
+        <label>Watering Interval (days):</label>
+        <input type="number" name="watering" min="1" required>
+
+        <label>Fertilizing Interval (days):</label>
+        <input type="number" name="fertilizing" min="1" required>
+
+        <label>Last Care Date:</label>
+        <input type="date" name="last_care" required>
+
+        <!-- New Care Notes field -->
+        <label>Care Notes:</label>
+        <textarea name="notes" rows="4" placeholder="E.g., Prefers indirect sunlight, avoid overwatering..."></textarea>
+
+        <button type="submit">Add Plant</button>
+      </form>
+    </div>
+
+  </div>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Plant Care Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='index.css') }}">
+    <link rel="icon" href="https://cdn-icons-png.flaticon.com/256/6426/6426834.png"
+        type="image/x-icon">
+</head>
+<body>
+    <div class="container">
+        <div class="main-content">
+            <h1>Welcome to PlantCare 🌱</h1>
+            <p>Track your plants, manage watering schedules, and stay on top of your plant care routine.</p>
+            <p>Create an account or log in to get started!</p>
+            <div class="actions">
+                <a class="button" href="{{ url_for('register') }}">Register</a>
+                <a class="button" href="{{ url_for('login') }}">Login</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

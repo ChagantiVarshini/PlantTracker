@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Plant Care Dashboard</title>
+  <link rel="icon" href="https://cdn-icons-png.flaticon.com/256/6426/6426834.png"
+        type="image/x-icon">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    /* Reset margins/paddings */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      background-color: #f2f8f2; /* light leafy base */
+      background-image: radial-gradient(circle at top left, #d7f2d1, transparent 60%),
+                        radial-gradient(circle at bottom right, #e0f7e9, transparent 60%);
+      background-attachment: fixed;
+    }
+
+    header, nav {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      border: none;
+    }
+
+    .container {
+      max-width: 100%;
+      margin: 0 auto;
+    }
+
+    /* Navbar */
+    .navbar {
+      width: 100%;
+      background: #1b3b24; /* dark forest green */
+      padding: 14px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;  
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+      border-bottom: 2px solid #2e7d32;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: bold;
+      color: #4CAF50;
+      display: flex;
+      align-items: center;
+      width: 100%;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      margin: 0;
+      padding: 0;
+      justify-content: end;
+    }
+
+    .nav-links li {
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-links li a {
+      text-decoration: none;
+      color: #e0f2e9;
+      font-size: 15px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+    }
+
+    .nav-links li a:hover {
+      background: #4CAF50;
+      color: #fff;
+    }
+
+    h1 {
+      color: #4CAF50;
+      margin: 20px 0 10px 40%;
+    }
+
+    .card {
+      background: #1e4620; /* dark leafy green */
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      padding: 20px;
+      width: 70%;
+      max-width: 900px;
+      margin: 20px auto;
+      border: 1px solid #2e7d32;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+
+    .stat-box {
+      background: #255d2a;
+      border-radius: 12px;
+      padding: 15px;
+      text-align: center;
+      transition: transform 0.2s ease;
+    }
+
+    .stat-box:hover {
+      transform: translateY(-4px);
+      background: #2e7d32;
+    }
+
+    .stat-title {
+      font-size: 14px;
+      color: #b8e0c8;
+    }
+
+    .stat-value {
+      font-size: 22px;
+      font-weight: bold;
+      margin-top: 5px;
+      color: #fff;
+    }
+
+    /* Chart + Image side by side */
+    .chart-image-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 25px;
+      gap: 20px;
+    }
+
+    .chart-box, .image-box {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .image-box img {
+      max-width: 90%;
+      height: auto;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">🌱 Plant Care Tracker</div>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="{{ url_for('dashboard', username=username) }}">Home</a></li>
+        <li><a href="{{ url_for('add_plant', username=username) }}">Add Plant</a></li>
+        <li><a href="{{ url_for('viewall', username=username) }}">My Plants</a></li>
+        <li><a href="{{ url_for('accountdelete', username=username) }}">Delete Account</a></li>
+        <li><a href="{{ url_for('logout', username=username) }}">Logout</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="card">
+    <!-- Stat Boxes -->
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div class="stat-title">Watering On Time</div>
+        <div class="stat-value" id="waterOn">0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-title">Watering Missed</div>
+        <div class="stat-value" id="waterMiss">0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-title">Fertilizing On Time</div>
+        <div class="stat-value" id="fertOn">0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-title">Fertilizing Missed</div>
+        <div class="stat-value" id="fertMiss">0</div>
+      </div>
+    </div>
+
+    <!-- Chart + Image Section -->
+    <div class="chart-image-container">
+      <div class="chart-box">
+        <canvas id="statsChart" height="180"></canvas>
+      </div>
+      <div class="image-box">
+        <img src="https://media.istockphoto.com/id/1334590383/photo/plant-and-graph-chart-growing-with-shape-of-arrow-business-investment-and-financial-stock.jpg?s=612x612&w=0&k=20&c=V-I6uJOnUPSK2hSyPWgXUocgG9XVeaRxpFj9Z0ePZrE=" alt="Plant Care">
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Convert Jinja/Python data to proper JS array
+    const statsData = JSON.parse('{{ stats | tojson | safe }}');
+
+    let totals = { watering_on_time: 0, watering_missed: 0, fertilizing_on_time: 0, fertilizing_missed: 0 };
+    statsData.forEach(p => {
+      totals.watering_on_time += p.watering_on_time;
+      totals.watering_missed += p.watering_missed;
+      totals.fertilizing_on_time += p.fertilizing_on_time;
+      totals.fertilizing_missed += p.fertilizing_missed;
+    });
+
+    document.getElementById("waterOn").textContent = totals.watering_on_time;
+    document.getElementById("waterMiss").textContent = totals.watering_missed;
+    document.getElementById("fertOn").textContent = totals.fertilizing_on_time;
+    document.getElementById("fertMiss").textContent = totals.fertilizing_missed;
+
+    const ctx = document.getElementById('statsChart');
+    new Chart(ctx, {
+      type: 'doughnut',
+      data: {
+        labels: ['Watering On', 'Watering Missed', 'Fertilizing On', 'Fertilizing Missed'],
+        datasets: statsData.map((p, i) => ({
+          label: p.name,
+          data: [
+            p.watering_on_time,
+            p.watering_missed,
+            p.fertilizing_on_time,
+            p.fertilizing_missed
+          ],
+          backgroundColor: ['#388e3c', '#c62828', '#4caf50', '#ef5350'],
+          borderColor: '#1e4620',
+          borderWidth: 2
+        }))
+      },
+      options: {
+        cutout: '50%',
+        responsive: true,
+        plugins: {
+          legend: { position: 'bottom', labels: { color: '#fff' } }
+        }
+      }
+    });
+  </script>
+</body>
+</html>

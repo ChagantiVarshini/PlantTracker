@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>All Plants</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='viewall.css') }}">
+  <link rel="icon" href="https://cdn-icons-png.flaticon.com/256/6426/6426834.png" type="image/x-icon">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">🌿 PlantCare Tracker</div>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="{{ url_for('dashboard', username=username) }}">Home</a></li>
+        <li><a href="{{ url_for('add_plant', username=username) }}">Add Plant</a></li>
+        <li><a href="{{ url_for('viewall', username=username) }}">My Plants</a></li>
+        <li><a href="{{ url_for('accountdelete', username=username) }}">Delete Account</a></li>
+        <li><a href="{{ url_for('logout', username=username) }}">Logout</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Page Content -->
+  <div class="container">
+    <h1>🌿 All Plants</h1>
+
+    <a href="{{ url_for('add_plant', username=username) }}">➕ Add New Plant</a>
+    <a href="{{ url_for('schedule', username=username) }}">📅 View Schedule</a>
+
+    <table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Watering Interval (days)</th>
+      <th>Fertilizing Interval (days)</th>
+      <th>Last Care Date</th>
+      <th>Notes</th>   <!-- ✅ New column -->
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for plant in plants %}
+    <tr>
+      <td>{{ plant.name }}</td>
+      <td>{{ plant.watering_interval }}</td>
+      <td>{{ plant.fertilizing_interval }}</td>
+      <td>{{ plant.last_care.strftime('%Y-%m-%d') }}</td>
+      <td>{{ plant.notes }}</td>  <!-- ✅ Show notes -->
+      <td class="actions-cell">
+        <!-- Edit -->
+        <a href="{{ url_for('editinfo', username=username, plant_name=plant.name) }}">✏ Edit</a>
+
+        <!-- Delete -->
+        <form action="{{ url_for('delete_plant', username=username, plant_name=plant.name) }}" method="POST" style="display:inline;">
+          <button class="del_btn" type="submit" onclick="return confirm('Are you sure you want to delete this plant?')">🗑 Delete</button>
+        </form>
+
+        {% if plant.is_dead %}
+        <form action="{{ url_for('delete_dead_plant', username=username, plant_name=plant.name) }}" method="POST" style="display:inline;">
+          <button type="submit" class="dead-btn" onclick="return confirm('This plant is overdue. Delete it?')">💀 Delete Dead</button>
+        </form>
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+  </div>
+
+</body>
+</html>

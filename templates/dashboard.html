@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plant Care Tracker</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}" />
+  <link rel="icon" href="https://cdn-icons-png.flaticon.com/256/6426/6426834.png"
+        type="image/x-icon">
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">🌿 PlantCare Tracker</div>
+    <nav>
+      <ul class="nav-links">
+        <li><li><a href="{{ url_for('dashboard', username=username) }}">Home</a></li></li>
+        <li><a href="{{ url_for('add_plant', username=username) }}">Add Plant</a></li>
+        <li><a href="{{ url_for('viewall', username=username) }}">My Plants</a></li>
+        <li><a href="{{ url_for('accountdelete', username=username) }}">Delete Account</a></li>
+        <li><a href="{{ url_for('logout', username=username) }}">Logout</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Welcome -->
+  <section class="welcome">
+    <h1>Welcome, {{ username }} 🌱</h1>
+    <p>Your personal dashboard to manage plant care schedules.</p>
+  </section>
+
+  <!-- Dashboard -->
+  <section class="dashboard">
+    <div class="card">
+      <img src="https://cdn-icons-png.flaticon.com/128/7963/7963836.png" alt="Add Plant">
+      <h3>Add New Plant</h3>
+      <p>Record plant type, care notes & watering schedule.</p>
+      <a href="{{ url_for('add_plant', username=username) }}" class="btn">Add ➕</a>
+    </div>
+
+    <div class="card">
+      <img src="https://cdn-icons-png.flaticon.com/128/5619/5619329.png" alt="View Plants">
+      <h3>View Plants</h3>
+      <p>See all plants and their care details.</p>
+      <a href="{{ url_for('viewall', username=username) }}" class="btn">View 👀</a>
+    </div>
+
+    <div class="card">
+      <img src="https://cdn-icons-png.flaticon.com/128/18558/18558930.png" alt="Schedule">
+      <h3>View Schedule</h3>
+      <p>Check upcoming watering & fertilizing tasks.</p>
+      <a href="{{ url_for('schedule', username=username) }}" class="btn">View 📅</a>
+    </div>
+
+    <div class="card">
+  <img src="https://cdn-icons-png.flaticon.com/128/1828/1828884.png" alt="Statistics & Insights">
+  <h3>Statistics & Insights</h3>
+  <p>View plant care stats, watering streaks, and missed tasks.</p>
+  <a href="{{ url_for('statistics', username=username) }}" class="btn">View 📈</a>
+</div>
+
+  </section>
+</body>
+</html>

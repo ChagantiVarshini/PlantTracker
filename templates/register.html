@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register - Plant Care Tracker</title>
+  <link rel="stylesheet" href="{{url_for('static', filename='register.css')}}" />
+  <link rel="icon" href="https://cdn-icons-png.flaticon.com/256/6426/6426834.png"
+        type="image/x-icon">
+</head>
+<body>
+  <div class="register-container">
+    <div class="form-card">
+      <h2>Create Your Account</h2>
+      <p>Join the Plant Care community and keep your plants healthy! 🌿</p>
+      <form action="{{ url_for('register',username=username) }}" method="POST">
+        <div class="form-group">
+          <label for="username">Full Name</label>
+          <input type="text" id="username" name="username" placeholder="Enter your name" required />
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" placeholder="Enter your email" required />
+        </div>
+        <div class="form-group">
+          <label for="password">Create Password</label>
+          <input type="password" id="password" name="password" placeholder="Enter a password" required />
+        </div>
+        <div class="form-group">
+          <button type="submit" class="btn-register">Register</button>
+        </div>
+        <p class="login-link">Already have an account? <a href="{{ url_for('login',username=username) }}">Login here</a>.</p>
+        {% if error %}
+        <p style="color: red;">{{ error }}</p>
+        {% endif %}
+      </form>
+    </div>
+  </div>
+</body>
+</html>

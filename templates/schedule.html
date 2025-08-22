@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Care Schedule</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='schedule.css') }}">
+  <link rel="icon" href="https://cdn-icons-png.flaticon.com/256/6426/6426834.png"
+        type="image/x-icon">
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo"> 🌿 PlantCare Tracker</div>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="{{ url_for('dashboard', username=username) }}">Home</a></li>
+        <li><a href="{{ url_for('add_plant', username=username) }}">Add Plant</a></li>
+        <li><a href="{{ url_for('viewall', username=username) }}">My Plants</a></li>
+        <li><a href="{{ url_for('accountdelete', username=username) }}">Delete Account</a></li>
+        <li><a href="{{ url_for('logout', username=username) }}">Logout</a></li>
+      </ul>
+    </nav>
+  </header>
+  <div class="container">
+  <h1> Upcoming Care Schedule</h1>
+  <a href="{{ url_for('add_plant',username=username) }}" class="back-link">← Add New Plant</a>
+
+  {% if schedule %}
+  <div class="schedule-grid">
+    {% for plant in schedule %}
+    <div class="card">
+      <div class="card-header">{{ plant.name }}</div>
+      <div class="card-body">
+        <p>💧 Next Watering: <span>{{ plant.next_watering }}</span></p>
+        <p>🌿 Next Fertilizing: <span>{{ plant.next_fertilizing }}</span></p>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+    <p class="empty-message">No plants added yet. Go back and add some.</p>
+  {% endif %}
+</div>
+
+</body>
+</html>
